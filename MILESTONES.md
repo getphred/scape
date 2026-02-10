@@ -1,59 +1,50 @@
-# Milestones
+# Scape Templates — Project Milestones
 
-## Table of Contents
-- [x] [Foundation](#foundation)
-- [x] [Core Rendering](#core-rendering)
-- [x] [Control Structures](#control-structures)
-- [x] [Template Inheritance](#template-inheritance)
-- [x] [Components and Partials](#components-and-partials)
-- [x] [Advanced Features](#advanced-features)
-- [x] [Performance and Optimization](#performance-and-optimization)
-- [x] [Documentation](#documentation)
-- [x] [Production Release v0.1.0](#production-release-v010)
+This document outlines the phased roadmap for building Scape Templates. Each milestone is designed to ensure "Excellence over Features," focusing on a solid foundation before adding complexity.
 
-## Foundation
-- [x] Project initialization (Composer, PHPUnit, Directory structure)
-- [x] Template Loader implementation
-- [x] Basic Configuration system
+## Phase 1: Core Architecture & Environment
+*Focus: Establishing the contracts, error handling, and runtime configuration.*
+- [ ] Define and implement `Scape\Interfaces\FilterInterface` and `Scape\Interfaces\HostProviderInterface`.
+- [ ] Implement the Exception hierarchy in `Scape\Exceptions`.
+- [ ] Implement `Scape\Config` to handle environment variables (`SCAPE_*_DIR`) and programmatic overrides.
+- [ ] Create the `Scape\Engine` boilerplate with the `render()` method signature.
 
-## Core Rendering
-- [x] Lexer for Eyrie syntax
-- [x] Parser for expressions and output tags
-- [x] Auto-escaping implementation
-- [x] Basic variable and expression output (`<< >>`)
+## Phase 2: Lexical Analysis & Tokenization
+*Focus: Turning template strings into a stream of tokens that the parser can understand.*
+- [ ] Implement `Scape\Parser\Lexer` to identify interpolation `{{ }}`, raw `{{{ }}}`, logic `{( )}`, and block `{[ ]}` tags.
+- [ ] Support white-space independence within tags.
+- [ ] Implement the white-space control rule (logic tags consuming one trailing newline).
+- [ ] Comprehensive unit tests for all tag variations.
 
-## Control Structures
-- [x] Function calls and control blocks (`<( )>`)
-- [x] If/Elseif/Else logic
-- [x] Foreach loop implementation
-- [x] Range loop implementation
+## Phase 3: The AST & Parser
+*Focus: Building the Abstract Syntax Tree (AST) representing the template's structure.*
+- [ ] Implement `Scape\Parser\Parser` to convert tokens into an AST.
+- [ ] Define AST Nodes (Text, Variable, Loop, Block, Include, Filter).
+- [ ] Implement the `foreach` grammar (with optional keys).
+- [ ] Implement data access logic (dot-notation for objects, brackets for arrays).
 
-## Template Inheritance
-- [x] Extends mechanism (`[[ extends ]]`)
-- [x] Block definition and overrides (`[[ block ]]`)
-- [x] Super call implementation (`[[ super ]]`)
+## Phase 4: The Interpreter (Rendering Engine)
+*Focus: Turning the AST and data into the final HTML output.*
+- [ ] Implement the AST Interpreter to walk the tree and resolve variables.
+- [ ] Implement standard HTML escaping (`ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5`).
+- [ ] Implement Loop logic with `index`, `pos`, and positional rendering (`first`, `inner`, `last`).
+- [ ] Implement `debug` vs `production` variable access modes.
 
-## Components and Partials
-- [x] Partial inclusion (`[[ include ]]`)
-- [x] Component rendering (`<@ />`)
-- [x] Component props handling
+## Phase 5: Inheritance & Reusability
+*Focus: Blocks, Layouts, and Partials.*
+- [ ] Implement `{[ extends ]}` and the Block override system (including `{[ parent ]}`).
+- [ ] Implement `{[ include ]}` with data scoping rules (`with context`, `with data_source`, inline arrays).
+- [ ] Implement the recursion limit check (default 20).
+- [ ] Implement the 404 fallback mechanism.
 
-## Advanced Features
-- [x] Filters implementation (`|`)
-- [x] Custom Helpers support
-- [x] Custom Tags support
+## Phase 6: Extensibility & Performance
+*Focus: Filters, Host IoC, and Caching.*
+- [ ] Implement the Filter pipeline (piping and arguments).
+- [ ] Implement `uses` and `load_filter` mechanisms.
+- [ ] Implement the `host` namespace delegation.
+- [ ] Implement AST Caching (local storage in `.scape/cache`) with `mtime` invalidation for dev mode.
 
-## Performance and Optimization
-- [x] Compiled template caching
-- [x] Performance benchmarking
-
-## Documentation
-- [x] User-friendly README (Installation, Quick Start, Syntax Guide)
-- [x] Technical Specifications (SPECS.md)
-- [x] Security Policy and Threat Model
-
-## Production Release v0.1.0
-- [x] Final specification audit
-- [x] Security baseline verified (Threat Model)
-- [x] Zero-warning test suite
-- [x] Comprehensive user documentation
+## Phase 7: Final Polish & Release
+- [ ] Final project-wide code style audit.
+- [ ] Ensure 100% test coverage for core rendering logic.
+- [ ] Draft the final README (Getting Started and examples).
