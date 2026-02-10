@@ -41,7 +41,7 @@ composer require getphred/scape
 
 ### 3. Logic & Control Flow
 - **Syntax**: Uses `{( ... )}` for logic tags.
-- **White-space Management**: Logic tags `{( ... )}` automatically consume one trailing newline immediately following the closing `)}` tag to prevent unintended vertical spacing in the rendered output.
+- **White-space Management**: Logic tags `{( ... )}` and block/inheritance tags `{[ ... ]}` automatically consume one trailing newline immediately following their closing `)}` or `]}` to prevent unintended vertical spacing in the rendered output.
 - **"Logic-Light" Constraints**:
     - No generic programming or complex expressions.
     - No `if` statements or conditional branching (by design).
