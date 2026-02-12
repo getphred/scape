@@ -1,5 +1,9 @@
 # Scape Templates
 
+![Packagist Version](https://img.shields.io/packagist/v/getphred/scape)
+![Packagist Downloads](https://img.shields.io/packagist/dt/getphred/scape)
+![Packagist License](https://img.shields.io/packagist/l/getphred/scape)
+
 A lightweight, standalone PHP template engine designed for simplicity, security, and performance. Scape focuses on being an **Output Engine first**, marrying pre-processed data with design while enforcing a "logic-light" philosophy.
 
 ## Features
