@@ -10,5 +10,6 @@ crashlytics-build.properties
 fabric.properties
 composer.phar
 /vendor/
-.junie/
+.junie
 .phpunit.cache/
+.scape

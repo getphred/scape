@@ -1,0 +1,8 @@
+/tests export-ignore
+/.scape export-ignore
+/LOG.md export-ignore
+/SPECS.md export-ignore
+/MILESTONES.md export-ignore
+/phpunit.xml export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

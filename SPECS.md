@@ -23,11 +23,17 @@ composer require getphred/scape
 - **Filter Extensions**:
     - Custom filters must use the standard `.php` extension.
     - All custom filters must implement the `Scape\Interfaces\FilterInterface` to ensure they provide the necessary transformation methods.
-- **Directory Configuration**: Template locations are managed via environment variables:
-    - `SCAPE_TEMPLATES_DIR`: Main directory for application templates.
-    - `SCAPE_LAYOUTS_DIR`: Directory for base layouts and parent templates.
-    - `SCAPE_PARTIALS_DIR`: Directory for reusable snippets/partials.
-    - `SCAPE_FILTERS_DIR`: Directory for user-defined filters.
+- **Directory Configuration**: Template locations are managed via environment variables (with the following defaults when not provided):
+    - `SCAPE_TEMPLATES_DIR`: Main directory for application templates. 
+      - Default: `./templates`
+    - `SCAPE_LAYOUTS_DIR`: Directory for base layouts and parent templates. 
+      - Default: `./templates/layouts`
+    - `SCAPE_PARTIALS_DIR`: Directory for reusable snippets/partials. 
+      - Default: `./templates/partials`
+    - `SCAPE_FILTERS_DIR`: Directory for user-defined filters. 
+      - Default: `./filters`
+    - `SCAPE_CACHE_DIR`: Directory for cached AST files. 
+      - Default: `./.scape/cache`
 - **Dot Notation Pathing**: All internal paths (extends, includes) use dot notation (e.g., `sidebar.login_form`) relative to their respective directories, omitting the file extension.
 
 ### 2. Syntax & White-space
@@ -92,13 +98,29 @@ composer require getphred/scape
     - **Loading**: Filters must be pre-loaded at the top of the template.
     - **Internal Libraries**: Engine-provided filters are loaded using the `uses` keyword:
         - Syntax: `{( uses namespace:library )}` (e.g., `{( uses filters:string )}`).
+        - **filters:string** library includes:
+            - `lower`: Converts to lowercase.
+            - `upper`: Converts to uppercase.
+            - `ucfirst`: Capitalizes the first character.
+            - `currency(code)`: Formats numeric value as currency (default: 'USD').
+            - `float(precision)`: Formats numeric value as a float with fixed precision (default: 2).
+            - `date(format)`: Formats a timestamp or date string (default: 'Y-m-d H:i:s').
+            - `truncate(length, suffix)`: Truncates string to length (default length: 100, suffix: '...').
+            - `default(fallback)`: Returns fallback if value is empty.
+            - `json`: Returns JSON encoded string.
+            - `url_encode`: Returns URL encoded string.
+            - `join(glue)`: Joins array elements with glue (default glue: '').
+            - `first`: Returns first element of a collection.
+            - `last`: Returns last element of a collection.
+            - `word_count`: Returns word count of a string.
+            - `keys`: Returns keys of an associative array.
     - **Custom Filters**: User-defined filters are loaded from `SCAPE_FILTERS_DIR` using `load_filter`.
         - Syntax: `{( load_filter('path') )}` where path is dot-notated.
 
 ### 6. Security & Error Handling
 - **Contextual Escaping**: Standard `{{ }}` interpolation ensures XSS protection.
 - **Missing Assets**: If a layout or partial is missing, the engine looks for a user-provided `404.scape.php` in `SCAPE_TEMPLATES_DIR`. If not found, it renders a built-in "Template 404" placeholder.
-- **Exceptions**: The engine throws specific exceptions within the `Scape\Exceptions` namespace:
+- **Exceptions**: The engine throws specific exceptions within the `Scape\Exceptions` namespace. **All exceptions must include helpful, context-rich error messages** (e.g., template name, line number, and specific failure reason) to assist in debugging:
     - `TemplateNotFoundException`: Main template, layout, or partial missing.
     - `SyntaxException`: Malformed tags or disallowed logic (e.g. `if`).
     - `FilterNotFoundException`: Target of `uses` or `load_filter` missing.
@@ -116,11 +138,15 @@ composer require getphred/scape
     - **Development**: Engine checks file modification times (`mtime`) to invalidate the cache when a template changes.
     - **Production**: Engine skips `mtime` checks and serves the cached AST directly for maximum performance.
 
-### 8. Host Integration (IoC)
+### 8. Host Integration (IoC) & i18n
 - **The `host` Namespace**: Scape provides a reserved `host` namespace that can be used with the `uses` keyword or as a filter/function prefix.
 - **Provider Registration**: Host frameworks (e.g., Phred) can register custom providers to handle calls in this namespace.
+- **Localization (i18n)**:
+    - **Philosophy**: Scape is "Simple for Blogs, Powerful for Enterprise." Localization is an **opt-in** feature.
+    - **Responsibility**: Translation logic and message catalogs reside in the Application/Framework. Scape provides the **access layer**.
+    - **Usage**: Templates can use `host.translate('key')` or the `|t` filter alias to fetch localized strings on-demand.
+    - **Portability**: If no host provider is registered, i18n calls return the input key/value unchanged, ensuring templates remain portable across environments.
 - **Use Cases**: Used for framework-level features like feature flags (Flagpole), routing, or translations without creating a hard dependency within the engine.
-- **Default Behavior**: If no provider is registered, calls to the `host` namespace return the input value unchanged or `null`.
 
 ### 9. Runtime API
 - **The `Scape\Engine` Class**: The primary entry point for the library.
